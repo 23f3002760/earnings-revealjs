@@ -1,30 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html>
 <head>
   <meta charset="utf-8">
-  <title>Q3 Earnings Report – Interactive Deck</title>
-  <meta name="description" content="Quarterly earnings presentation using RevealJS">
-  <meta name="author" content="Technical Consultant">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Quarterly Earnings Report 23f3002760@ds.study.iitm.ac.in</title>
 
-  <!-- Reveal.js core CSS from CDN -->
-  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/reveal.css">
-  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/theme/black.css" id="theme">
-
-  <!-- Code syntax highlighting -->
-  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/theme/beige.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 
   <style>
-    /* Simple custom tweaks for a clean corporate feel */
-    .reveal section h1,
-    .reveal section h2,
-    .reveal section h3 {
-      text-transform: none;
+    /* Custom styling */
+    .metric {
+      font-size: 2em;
+      font-weight: bold;
+      color: #2c3e50;
     }
-    .reveal .email-tag {
-      font-size: 0.55em;
-      opacity: 0.8;
-      margin-top: 1em;
+    .chart-container {
+      width: 90%;
+      height: 400px;
+      margin: auto;
     }
   </style>
 </head>
@@ -32,161 +27,131 @@
   <div class="reveal">
     <div class="slides">
 
-      <!-- Title slide -->
       <section>
         <h1>Quarterly Earnings Report</h1>
-        <h3>FY 2025</h3>
-        <p>Prepared by: Technical Consultant</p>
-        <p style="font-size:1.1em; margin-top:15px;">
-          📧 <strong>23f3002760@ds.study.iitm.ac.in</strong>
-        </p>
+        <h3>Technical Consultant Presentation</h3>
+        <p>ID: 23f3002760</p>
         <aside class="notes">
-          Introduce yourself and briefly describe the purpose of the session.
+          Introduction to self and objective of the quarterly earnings presentation.
         </aside>
       </section>
 
-
-      <!-- Markdown slide (requirement: at least one slide written in Markdown) -->
       <section data-markdown>
         <textarea data-template>
-## 📊 Agenda (Markdown Slide)
+## Key Highlights
 
-1. Overview of Q3 performance  
-2. Revenue & profitability  
-3. Key business drivers  
-4. Technology & risk updates  
-5. Outlook & Q&amp;A  
-
-> Note: This slide is authored in **Markdown** and rendered by RevealJS.
+- Revenue grew by **12% YoY**
+- Net Profit increased by **8%**
+- Customer base expanded by **5%**
+- Operational costs reduced by **3%**
         </textarea>
         <aside class="notes">
-          Walk through the agenda. Emphasize that the presentation is interactive
-          and that we will keep the discussion focused and data-driven.
+          Present high-level metrics first. Each bullet can be animated using fragments.
         </aside>
       </section>
 
-      <!-- Fragments for animated bullet reveal -->
       <section>
-        <h2>Q3 Highlights – At a Glance</h2>
+        <h2>Revenue Breakdown</h2>
         <ul>
-          <li class="fragment">Revenue growth: <strong>+8.4% YoY</strong></li>
-          <li class="fragment">Net income: <strong>+5.2% YoY</strong></li>
-          <li class="fragment">Cost-to-income ratio: <strong>Improved by 90 bps</strong></li>
-          <li class="fragment">Digital transactions: <strong>+27% YoY</strong></li>
+          <li class="fragment">Product A: <span class="metric">$4.5M</span></li>
+          <li class="fragment">Product B: <span class="metric">$3.2M</span></li>
+          <li class="fragment">Product C: <span class="metric">$2.8M</span></li>
         </ul>
         <aside class="notes">
-          Use the fragments to pause on each metric. Explain drivers:
-          revenue from lending &amp; fee income, efficiency gains, and
-          continued digital adoption.
+          Reveal each product revenue step by step.
         </aside>
       </section>
 
-      <!-- Financial formula slide with math equations -->
       <section>
-        <h2>Valuation Metrics &amp; Financial Math</h2>
-      
-        <p>Inline formula for discount factor:
-          \( DF_t = \frac{1}{(1+r)^t} \)
-        </p>
-      
-        <p>Net Present Value (NPV):</p>
-        \[
-          \text{NPV} = \sum_{t=1}^{n} \frac{CF_t}{(1 + r)^t}
-        \]
-      
-        <p class="fragment">Earnings Per Share (EPS):</p>
-        \[
-          EPS = \frac{\text{Net Income} - \text{Preferred Dividends}}
-          {\text{Weighted Avg. Shares Outstanding}}
-        \]
-      
+        <h2>Revenue & Profit Over Quarters</h2>
+        <canvas id="revenueChart" class="chart-container"></canvas>
         <aside class="notes">
-          Briefly explain NPV and EPS relating to valuation and analyst guidance.
+          Explain trends using the chart. Highlight Q3 performance spike.
         </aside>
       </section>
 
-
-      <!-- Code sample with syntax highlighting -->
       <section>
-        <h2>Sample Analytics Snippet</h2>
-        <p>Internal tools compute YoY growth before loading into the BI layer:</p>
+        <h2>Python Code: Calculating ROI</h2>
         <pre><code class="language-python">
-def yoy_growth(current, previous):
-    \"\"\"Return year-over-year growth in percentage.\"\"\"
-    if previous == 0:
-        return None  # avoid division by zero
-    return (current - previous) / previous * 100.0
+def roi(gain, cost):
+    return (gain - cost) / cost * 100
 
-revenue_q3_2025 = 12.8  # in billion USD
-revenue_q3_2024 = 11.8
-
-growth = yoy_growth(revenue_q3_2025, revenue_q3_2024)
-print(f"Q3 YoY revenue growth: {growth:.2f}%")
+gain = 500000
+cost = 350000
+print(f"ROI: {roi(gain, cost)}%")
         </code></pre>
         <aside class="notes">
-          Explain that this is a simplified example of how internal
-          analytics jobs compute year-over-year growth using Python.
-          Emphasize reliability, validation, and automated reporting.
+          Demonstrate ROI calculation programmatically.
         </aside>
       </section>
 
-      <!-- Closing slide with call to action -->
       <section>
-        <h2>Summary &amp; Next Steps</h2>
+          <h3>Financial Formulas (MathJax)</h3>
+          <p>Weighted Average Cost of Capital (WACC):</p>
+          <p>\[ \text{WACC} = \frac{E}{V} r_e + \frac{D}{V} r_d (1 - T) \]</p>
+          <p>Discounted Cash Flow (perpetuity with growth):</p>
+          <p>\[ \text{Value} = \frac{\text{FCF}_1}{r - g} \]</p>
+          <p>Earnings Per Share (EPS): \( \displaystyle EPS = \frac{\text{Net Income}}{\text{Weighted Avg. Shares}} \)</p>
+          <h2>Statistical Formula</h2>
+  \[P(A|B) = \frac{P(B|A)P(A)}{P(B)}\]
+          <aside class="notes">Explain each variable: E (equity), D (debt), V (E+D), r_e, r_d, tax T, growth g.</aside>
+        </section>
+
+        <section>
+          <h2>Thank You</h2>
+          <p>Questions? Reach me at 23f3002760@ds.study.iitm.ac.in</p>
+          <p>Contact Link: <a href="mailto:23f3002760@ds.study.iitm.ac.in">23f3002760@ds.study.iitm.ac.in</a></p>
+          <p class="fragment">Press <kbd>Esc</kbd> for slide overview.</p>
+          <aside class="notes">Wrap up and move to Q&A. Remind audience about the Appendix in the repo.</aside>
+        </section>
+
+
+      <section>
+        <h2>Conclusion</h2>
         <ul>
-          <li class="fragment">Solid top-line and bottom-line growth</li>
-          <li class="fragment">Improved operating efficiency</li>
-          <li class="fragment">Continued investment in digital and risk management</li>
-          <li class="fragment">Open for questions and deeper dives</li>
+          <li class="fragment">Strong revenue growth</li>
+          <li class="fragment">Healthy profit margins</li>
+          <li class="fragment">Operational efficiency improved</li>
         </ul>
-        <p class="email-tag fragment">
-          For follow-up questions, email:
-          <strong>23f3002760@ds.study.iitm.ac.in</strong>
-        </p>
         <aside class="notes">
-          Wrap up the key points. Invite questions and propose follow-up
-          sessions for detailed product or risk discussions if needed.
+          Summarize key takeaways for stakeholders.
         </aside>
       </section>
-      <section>
-        <h2>Contact / Student Email</h2>
-        <p>23f3002760@ds.study.iitm.ac.in</p>
-      </section>
-
 
     </div>
   </div>
 
-  <!-- Reveal.js core JS + plugins from CDN -->
-  <script src="https://unpkg.com/reveal.js@5/dist/reveal.js"></script>
-  <script src="https://unpkg.com/reveal.js@5/plugin/markdown/markdown.js"></script>
-  <script src="https://unpkg.com/reveal.js@5/plugin/highlight/highlight.js"></script>
-  <script src="https://unpkg.com/reveal.js@5/plugin/math/math.js"></script>
-  <script src="https://unpkg.com/reveal.js@5/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <script>
     Reveal.initialize({
-      hash: true,              // Enables direct linking to slides
-      slideNumber: true,       // Show slide numbers
-      center: true,
-      plugins: [
-        RevealMarkdown,
-        RevealHighlight,
-        RevealMath.KaTeX,
-        RevealNotes
-      ],
-      // Basic math configuration (KaTeX is bundled with the plugin CDN)
-      math: {
-        mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',
-        tex: {
-          inlineMath: [['\\(','\\)']],
-          displayMath: [['\\[','\\]']]
-        }
+      hash: true,
+      slideNumber: true,
+      plugins: [ RevealMarkdown, RevealNotes, RevealHighlight, RevealMath.KaTeX ]
+    });
+
+    // Chart.js example for Revenue & Profit
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    const revenueChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+        datasets: [
+          { label: 'Revenue ($M)', data: [3.2, 3.8, 4.5, 4.8], borderColor: 'blue', fill: false },
+          { label: 'Profit ($M)', data: [1.2, 1.5, 1.8, 2.0], borderColor: 'green', fill: false }
+        ]
       },
-      // Syntax highlighting options
-      highlight: {
-        // Enable "auto" detection
-        highlightOnLoad: true
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'top' },
+          title: { display: true, text: 'Revenue & Profit by Quarter' }
+        }
       }
     });
   </script>
